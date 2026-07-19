@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文化1000问 - 探索中华文化的博大精深</title>
+  <meta name="description" content="一款游戏化的中华文化学习App，穿越时空，探索五千年中华文明的璀璨辉煌">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-bg: #f8f5f0;
+      --secondary-bg: #f3efe8;
+      --card-bg: #f8f5f0;
+      --primary-text: #2c2c2c;
+      --secondary-text: #6b6b6b;
+      --accent-color: #8A2E2E;
+      --border-color: rgba(44, 44, 44, 0.15);
+      --border-active: rgba(44, 44, 44, 0.3);
+    }
+
+    body {
+      font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', serif;
+      background-color: var(--primary-bg);
+      color: var(--primary-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(248, 245, 240, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px 80px;
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 15px 80px;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border: 2px solid var(--primary-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--secondary-text);
+      text-decoration: none;
+      font-weight: 300;
+      letter-spacing: 2px;
+      font-size: 14px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--primary-text);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 80px 80px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .hero-tagline {
+      font-size: 14px;
+      letter-spacing: 8px;
+      color: var(--secondary-text);
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 300;
+      letter-spacing: 6px;
+      line-height: 1.4;
+      margin-bottom: 32px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--secondary-text);
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 48px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      padding: 16px 40px;
+      background: var(--primary-text);
+      color: var(--primary-bg);
+      border: 1px solid var(--primary-text);
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-weight: 300;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: #1a1a1a;
+    }
+
+    .btn-secondary {
+      padding: 16px 40px;
+      background: transparent;
+      color: var(--primary-text);
+      border: 1px solid var(--border-active);
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 3px;
+      font-weight: 300;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary-text);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-top: 80px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 40px;
+      font-weight: 200;
+      letter-spacing: 2px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--secondary-text);
+      letter-spacing: 2px;
+      margin-top: 8px;
+    }
+
+    .section {
+      padding: 80px;
+    }
+
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--border-active);
+      margin: 0 auto 24px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--secondary-text);
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 48px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-active);
+    }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--secondary-text);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+    }
+
+    .category-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 32px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .category-card:hover {
+      border-color: var(--accent-color);
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .category-icon {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border-active);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      transition: border-color 0.3s ease;
+    }
+
+    .category-card:hover .category-icon {
+      border-color: var(--accent-color);
+    }
+
+    .category-info h4 {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .category-count {
+      font-size: 12px;
+      color: var(--secondary-text);
+      letter-spacing: 1px;
+    }
+
+    .category-desc {
+      font-size: 13px;
+      color: var(--secondary-text);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    .category-progress {
+      margin-top: 20px;
+      height: 3px;
+      background: var(--border-color);
+      overflow: hidden;
+    }
+
+    .category-progress-bar {
+      height: 100%;
+      background: var(--accent-color);
+      transition: width 0.5s ease;
+    }
+
+    .levels-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .levels-timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .levels-timeline::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border-color);
+    }
+
+    .level-item {
+      position: relative;
+      padding: 32px;
+      margin-bottom: 32px;
+      border-left: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .level-item:hover {
+      border-left-color: var(--accent-color);
+      padding-left: 40px;
+    }
+
+    .level-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 40px;
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--border-active);
+      background: var(--primary-bg);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .level-item:hover::before {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+
+    .level-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .level-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .level-name {
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    .level-number {
+      font-size: 12px;
+      color: var(--secondary-text);
+      letter-spacing: 1px;
+    }
+
+    .level-desc {
+      font-size: 14px;
+      color: var(--secondary-text);
+      font-weight: 300;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 40px;
+    }
+
+    .testimonial-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 40px;
+      position: relative;
+    }
+
+    .testimonial-quote {
+      font-size: 48px;
+      color: var(--border-color);
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-weight: 100;
+    }
+
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--secondary-text);
+      font-weight: 300;
+      line-height: 1.8;
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--border-active);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .author-info h5 {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .author-info p {
+      font-size: 12px;
+      color: var(--secondary-text);
+    }
+
+    .download {
+      background: var(--secondary-bg);
+      padding: 100px 80px;
+      text-align: center;
+    }
+
+    .download-content h2 {
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: 4px;
+      margin-bottom: 16px;
+    }
+
+    .download-content p {
+      font-size: 15px;
+      color: var(--secondary-text);
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 48px;
+    }
+
+    .download-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .download-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .download-btn:hover {
+      border-color: var(--border-active);
+    }
+
+    .download-icon {
+      font-size: 28px;
+    }
+
+    .download-info {
+      text-align: left;
+    }
+
+    .download-info h4 {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+    }
+
+    .download-info p {
+      font-size: 12px;
+      color: var(--secondary-text);
+      margin: 0;
+    }
+
+    footer {
+      padding: 80px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-section h4 {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: var(--secondary-text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary-text);
+    }
+
+    .footer-section p {
+      font-size: 14px;
+      color: var(--secondary-text);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-color);
+      color: var(--secondary-text);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 15px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 100px 20px 60px;
+      }
+
+      .hero-title {
+        font-size: 32px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .hero-stats {
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .stat-number {
+        font-size: 28px;
+      }
+
+      .section {
+        padding: 60px 20px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      .features-grid {
+        gap: 32px;
+      }
+
+      .levels-timeline {
+        padding-left: 24px;
+      }
+
+      .levels-timeline::before {
+        left: 7px;
+      }
+
+      .download {
+        padding: 60px 20px;
+      }
+
+      .download-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">文</div>
+        <span class="logo-text">文化1000问</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#features">特色功能</a></li>
+        <li><a href="#categories">知识领域</a></li>
+        <li><a href="#levels">等级系统</a></li>
+        <li><a href="#download">下载</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tagline">传承中华文化</div>
+      <h1 class="hero-title">穿越时空<br>探索五千年文明</h1>
+      <p class="hero-subtitle">一款游戏化的中华文化学习App，包含1150道精心设计的题目，涵盖历史、文学、艺术、哲学等8大知识领域。让您在答题闯关的过程中，领略中华文明的璀璨辉煌。</p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="scrollToDownload()">开始探索</button>
+        <button class="btn-secondary" onclick="scrollToFeatures()">了解更多</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">1150+</div>
+          <div class="stat-label">精选题目</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">8</div>
+          <div class="stat-label">知识领域</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">10</div>
+          <div class="stat-label">修习境界</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">特色功能</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">精心设计的功能，让学习变得有趣而高效</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">卷</div>
+          <h3>古卷闯关</h3>
+          <p>8大知识领域，按领域解锁闯关。答对题目点亮知识地图，循序渐进的关卡设计，从初学者到圣人的进阶之路。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">策</div>
+          <h3>每日策问</h3>
+          <p>每天10题随机挑战，保持学习热情。连续答题获得额外奖励，培养良好的学习习惯。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">智</div>
+          <h3>智能答题</h3>
+          <p>优雅的答题界面，流畅的动画过渡。实时答案解析，加深知识理解。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">书</div>
+          <h3>知识卡片</h3>
+          <p>答对10题获得精美成就卡片，按知识领域分类收藏，随时回顾学习成果。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">错</div>
+          <h3>错题本</h3>
+          <p>智能记录错题，支持专项练习。针对性复习巩固，攻克薄弱环节。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">录</div>
+          <h3>学习统计</h3>
+          <p>总答题统计与正确率分析，连续学习天数记录，各知识领域进度可视化。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">知识领域</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">8大知识领域，全方位探索中华文化</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">史</div>
+            <div class="category-info">
+              <h4>历史常识</h4>
+              <div class="category-count">150题</div>
+            </div>
+          </div>
+          <div class="category-desc">从夏商周到近现代，穿越五千年历史长河</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 65%;"></div>
+          </div>
+        </div>
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">文</div>
+            <div class="category-info">
+              <h4>文学艺术</h4>
+              <div class="category-count">150题</div>
+            </div>
+          </div>
+          <div class="category-desc">诗词歌赋、四大名著、戏曲艺术的魅力</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 55%;"></div>
+          </div>
+        </div>
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">俗</div>
+            <div class="category-info">
+              <h4>民俗节庆</h4>
+              <div class="category-count">140题</div>
+            </div>
+          </div>
+          <div class="category-desc">传统节日、民间习俗、中华传统礼仪文化</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 70%;"></div>
+          </div>
+        </div>
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">哲</div>
+            <div class="category-info">
+              <h4>思想哲学</h4>
+              <div class="category-count">140题</div>
+            </div>
+          </div>
+          <div class="category-desc">儒家、道家、佛家等思想流派的智慧</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 45%;"></div>
+          </div>
+        </div>
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">建</div>
+            <div class="category-info">
+              <h4>建筑文物</h4>
+              <div class="category-count">140题</div>
+            </div>
+          </div>
+          <div class="category-desc">故宫、长城、兵马俑等文化遗产</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 60%;"></div>
+          </div>
+        </div>
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">食</div>
+            <div class="category-info">
+              <h4>饮食文化</h4>
+              <div class="category-count">140题</div>
+            </div>
+          </div>
+          <div class="category-desc">八大菜系、茶道酒文化、传统美食</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 75%;"></div>
+          </div>
+        </div>
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">医</div>
+            <div class="category-info">
+              <h4>传统医学</h4>
+              <div class="category-count">150题</div>
+            </div>
+          </div>
+          <div class="category-desc">中医理论、中药知识、养生智慧</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 50%;"></div>
+          </div>
+        </div>
+        <div class="category-card">
+          <div class="category-header">
+            <div class="category-icon">画</div>
+            <div class="category-info">
+              <h4>书画艺术</h4>
+              <div class="category-count">150题</div>
+            </div>
+          </div>
+          <div class="category-desc">书法绘画、笔墨纸砚、艺术鉴赏</div>
+          <div class="category-progress">
+            <div class="category-progress-bar" style="width: 40%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="levels">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">修习境界</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">10级等级系统，见证您的学习成长</p>
+      </div>
+      <div class="levels-container">
+        <div class="levels-timeline">
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">初学者</span>
+              <span class="level-number">Lv.1</span>
+            </div>
+            <div class="level-desc">初入师门，开启中华文化学习之旅</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">书生</span>
+              <span class="level-number">Lv.2</span>
+            </div>
+            <div class="level-desc">饱读诗书，初步领略文化魅力</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">秀才</span>
+              <span class="level-number">Lv.3</span>
+            </div>
+            <div class="level-desc">学有所成，通过乡试选拔</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">举人</span>
+              <span class="level-number">Lv.4</span>
+            </div>
+            <div class="level-desc">才华出众，通过会试选拔</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">进士</span>
+              <span class="level-number">Lv.5</span>
+            </div>
+            <div class="level-desc">金榜题名，通过殿试考核</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">状元</span>
+              <span class="level-number">Lv.6</span>
+            </div>
+            <div class="level-desc">独占鳌头，殿试第一名</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">翰林</span>
+              <span class="level-number">Lv.7</span>
+            </div>
+            <div class="level-desc">入翰林院，成为国之栋梁</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">大学士</span>
+              <span class="level-number">Lv.8</span>
+            </div>
+            <div class="level-desc">位极人臣，学问冠绝天下</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">圣人</span>
+              <span class="level-number">Lv.9</span>
+            </div>
+            <div class="level-desc">超凡入圣，成为文化传承者</div>
+          </div>
+          <div class="level-item">
+            <div class="level-header">
+              <span class="level-name">仙人</span>
+              <span class="level-number">Lv.10</span>
+            </div>
+            <div class="level-desc">登峰造极，文化修为臻于化境</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">用户评价</h2>
+        <div class="section-divider"></div>
+        <p class="section-subtitle">来自学习者的真实反馈</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <span class="testimonial-quote">"</span>
+          <p class="testimonial-text">这是我用过最好的中华文化学习App！游戏化的设计让学习变得非常有趣，每天都想答题。题目质量很高，解析也很详细。</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">文</div>
+            <div class="author-info">
+              <h5>文化爱好者</h5>
+              <p>使用3个月</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <span class="testimonial-quote">"</span>
+          <p class="testimonial-text">界面设计太精美了！水墨风格配上传统色彩，既有文化底蕴又现代感十足。错题本功能特别实用，帮我攻克了很多薄弱环节。</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">艺</div>
+            <div class="author-info">
+              <h5>设计师</h5>
+              <p>使用2个月</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <span class="testimonial-quote">"</span>
+          <p class="testimonial-text">作为一个历史爱好者，这个App让我受益匪浅。1150道题目覆盖了从古代到近现代的各个时期，成就系统也很有激励性！</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">史</div>
+            <div class="author-info">
+              <h5>历史专业学生</h5>
+              <p>使用1个月</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <div class="download-content">
+      <h2>开启您的文化之旅</h2>
+      <p>下载文化1000问，探索五千年中华文明的璀璨辉煌</p>
+      <div class="download-buttons">
+        <div class="download-btn">
+          <span class="download-icon">🍎</span>
+          <div class="download-info">
+            <h4>App Store</h4>
+            <p>下载 iOS 版本</p>
+          </div>
+        </div>
+        <div class="download-btn">
+          <span class="download-icon">🤖</span>
+          <div class="download-info">
+            <h4>Google Play</h4>
+            <p>下载 Android 版本</p>
+          </div>
+        </div>
+        <div class="download-btn">
+          <span class="download-icon">🌐</span>
+          <div class="download-info">
+            <h4>Web</h4>
+            <p>在线体验版本</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>文化1000问</h4>
+        <p>一款游戏化的中华文化学习App，让您在答题闯关的过程中，领略五千年中华文明的璀璨辉煌。</p>
+      </div>
+      <div class="footer-section">
+        <h4>快速链接</h4>
+        <ul class="footer-links">
+          <li><a href="#features">特色功能</a></li>
+          <li><a href="#categories">知识领域</a></li>
+          <li><a href="#levels">等级系统</a></li>
+          <li><a href="#download">下载</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>支持</h4>
+        <ul class="footer-links">
+          <li><a href="#">使用指南</a></li>
+          <li><a href="#">常见问题</a></li>
+          <li><a href="#">联系我们</a></li>
+          <li><a href="#">隐私政策</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>关注我们</h4>
+        <ul class="footer-links">
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">微博</a></li>
+          <li><a href="#">微信</a></li>
+          <li><a href="#">抖音</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 文化1000问 · 传承中华文化，从这里开始</p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    function scrollToFeatures() {
+      document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function scrollToDownload() {
+      document.getElementById('download').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
